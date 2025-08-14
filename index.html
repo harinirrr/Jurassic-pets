@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dinosaur Adoption Center 🦖</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #fef6e4;
+            margin-top: 30px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #59c9a5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        p {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        img {
+    
+            width: 400px;
+            margin: 20px;
+            display: none; /* hidden until adoption happens */
+        }
+    </style>
+</head>
+<body>
+    <h1>🦕 Dinosaur Adoption Center 🦖</h1>
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="adoptDino()">Adopt a Dino</button>
+    <p id="message"></p>
+    <img id="dinoImage" alt="Your adopted dino" >
+
+    <script>
+        function adoptDino() {
+            const name = document.getElementById("name").value;
+            const dinos = [
+                { name: "T-Rex 🦖", img: "trex.jpg" },
+                { name: "Triceratops 🦕", img : "\tricera.jpg" },
+                { name: "Paralauphasaurus 🦕", img : "para.jpg" },
+                { name: "Velociraptor 🦖", img : "veloc.jpg" },
+                {name: "Pterodactyl(ik its not a dino but still) 🦖",img:"ptero.jpg"}
+            ];
+
+            const randomDino = dinos[Math.floor(Math.random() * dinos.length)];
+
+            if (name) {
+                document.getElementById("message").innerText =
+                    `${name} just adopted a ${randomDino.name}!`;
+                const imgElement = document.getElementById("dinoImage");
+                imgElement.src = randomDino.img;
+                imgElement.style.display = "block";
+            } else {
+                document.getElementById("message").innerText = "Please enter your name!";
+                document.getElementById("dinoImage").style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
